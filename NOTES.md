@@ -21,7 +21,7 @@ Drafts as `tools/draft.c` writes them, compared with the retail game (2026-12-24
 
 - 52 files with functions, from two copies of one folder, `k`: one has the game, the other the libraries, with names in `tt`. No file name occurs in both, so `src/` is flat.
 - 157 files with data only. The `*rom.c` are lists of files on the disc (`RomList`, `RomFile`), not the graphics and sounds themselves. map.c has the levels.
-- `task.s`, the task system, and the vector unit's program (`lib_vu1_start`) are assembly. They are declared in `library.h` and not counted.
+- `task.s`, the task system, and the vector unit's program (`lib_vu1_start`) are assembly. They are declared in `library.h` and not counted. The vector unit's program is in `vu/`.
 - Super Bust-A-Move (USA, Europe) is the same game without names. The American release has 94% of its code in common with this program; 96% and 95% of the two releases' code have a namesake here. Neither was looked at further.
 
 ## The compiler
