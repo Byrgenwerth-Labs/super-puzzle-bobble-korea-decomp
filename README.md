@@ -1,4 +1,33 @@
-# Super Puzzle Bobble Collection decompilation (Korea, Disc 1)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg">
+  <img src="docs/readme/banner-light.svg" alt="Super Puzzle Bobble. Korea. The one that kept its names. With the share of its functions and code matched so far." width="100%">
+</picture>
+
+<div align="center">
+
+*A byte-matching decompilation of Super Puzzle Bobble*<br>
+*(PlayStation 2, Korea): C that the original compiler turns back*<br>
+*into the game's own instructions, function by function.*
+
+</div>
+
+<div align="center">
+
+<sub>[status](docs/status.svg) &nbsp;·&nbsp; [what the code revealed](NOTES.md) &nbsp;·&nbsp; [which C gives which code](docs/idioms.md) &nbsp;·&nbsp; [the source rules](AGENTS.md)</sub>
+
+</div>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-how-it-works-dark.svg">
+  <img src="docs/readme/heading-how-it-works-light.svg" alt="How it works" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/how-it-works-dark.svg">
+  <img src="docs/readme/how-it-works-light.svg" alt="The source in src/ is compiled again with the original compiler and options, and compared with the original, function by function." width="100%">
+</picture>
 
 A byte-matching decompilation of **Super Puzzle Bobble**, PlayStation 2, as it stands on Disc 1 of the Korean *Super Puzzle Bobble Collection*, SLKA-15043.
 All of the game's own code was built unoptimised and with debug info, so types, names, source files and lines are the originals.
@@ -7,12 +36,14 @@ All of the game's own code was built unoptimised and with debug info, so types, 
 
 NOTES.md says what the code revealed, how the compiler was found, and what is still open.
 
-No executable, picture, sound or other file of the game is in this repository, and neither is a compiler. You need your own copy of the game. The levels and texts that stand in its code are here, because the
-source doesn't match without them. They belong to their owners. This is an unofficial project, not connected with the game's developer or publishers.
-
 The American *Super Bust-A-Move* (SLUS-20115) has 94% of its code in common with this program, but no debug info.
 
-## Setup
+<a id="setup"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-setup-dark.svg">
+  <img src="docs/readme/heading-setup-light.svg" alt="Setup" width="100%">
+</picture>
 
 1. Put the disc's `SLKA_150.43` in `orig/`. SHA-1: `b3a499744ef18fef7f65086d1c8e29c9f0a35ac8`
 2. Get `ee-gcc2.9-991111-01` from [decompme/compilers](https://github.com/decompme/compilers), in a folder of its name under `~/ps2-compilers`. For another place, change "compilers" in
@@ -23,7 +54,12 @@ The American *Super Bust-A-Move* (SLUS-20115) has 94% of its code in common with
 
 You need Python 3.9 or later. `pip install capstone` adds instruction text to the listings.
 
-## Working on a function
+<a id="working-on-a-function"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-working-dark.svg">
+  <img src="docs/readme/heading-working-light.svg" alt="Working on a function" width="100%">
+</picture>
 
 ```
 python tools/show.py initSlavePad                       # prototype, locals, original source lines and instructions with names
@@ -51,7 +87,21 @@ build/bin/rules                                         # check src/ against the
 A function counts as matched when its length and every instruction are identical, every address points at the same function, variable or constant as in the original, and it declares
 the same static variables. It must also pass the [match] rules (`rules`); until then it is MATCH-PENDING.
 
-## Compiler
+<table>
+<tr>
+<td>
+<details>
+<summary><b>The progress map</b></summary>
+
+<img src="docs/status.svg" alt="Progress map" width="780">
+
+<sub>Left: every function in address order; green is matched, yellow-green is open. Right: every source file, sized by its functions, filled from the bottom with its matched share. `python tools/status_chart.py` redraws it from `config/functions.csv` and `notes/open/`.</sub>
+
+<!-- status:figures -->945 of 945 functions matched (100%), 827,144 of 827,144 bytes (100%).
+
+</details>
+<details>
+<summary><b>Compiler</b></summary>
 
 | | |
 |---|---|
@@ -60,7 +110,9 @@ the same static variables. It must also pass the [match] rules (`rules`); until 
 
 NOTES.md has the test of the releases. The `-dtls13010` build of the same release gives the same matches.
 
-## Layout
+</details>
+<details>
+<summary><b>Layout</b></summary>
 
 | Path | |
 |---|---|
@@ -73,16 +125,35 @@ NOTES.md has the test of the releases. The `-dtls13010` build of the same releas
 | `notes/recorded-enums.txt` | the recorded names of the game's numbers, with the files that have them |
 | `NOTES.md`, `AGENTS.md` | what is known and open; the source rules |
 
-## Is the comparison to be trusted?
+</details>
+<details>
+<summary><b>Is the comparison to be trusted?</b></summary>
 
 `build/bin/mutate` plants a mistake in the matching functions and compares again. Five rounds with all 945 functions matching (2026-12-24) planted 3,070 mistakes that compile, and 18 of them still matched. All were read, and none is a
 hole. Most compile to the same code, such as `while (2)`, the size in a pointer cast or `prim - 0` for `prim + 0`; one was cancelled out by another planted mistake in the same file, which was noticed.
 
-The self-tests of the tools are in [Hard Hitter Tennis](https://github.com/lemiur/hard-hitter-tennis-decomp), where the tools come from.
+The self-tests of the tools are in [Hard Hitter Tennis](https://github.com/Byrgenwerth-Labs/hard-hitter-tennis-decomp), where the tools come from.
 
-## Not done yet
+</details>
+<details>
+<summary><b>Not done yet</b></summary>
 
 - The game was never run for this project. What the comments say about it comes from reading the code.
 - There is no link step: functions are compared one by one, and no complete executable is built.
 - The bytes don't check whether a recorded name for a number has the right meaning. Some numbers are left, among them the levels in `map.c`.
 - `match -l` prints 590 `structure:` notes: nearly all are about braces and line breaks, nine are unexplained. NOTES.md has the table.
+
+</details>
+<details>
+<summary><b>Disclaimer</b></summary>
+
+No executable, picture, sound or other file of the game is in this repository, and neither is a compiler. You need your own copy of the game. The levels and texts that stand in its code are here, because the
+source doesn't match without them. They belong to their owners. This is an unofficial project, not connected with the game's developer or publishers.
+
+Rights holders who have a concern about this repository can write to the e-mail address on
+[the organization's GitHub profile](https://github.com/Byrgenwerth-Labs).
+
+</details>
+</td>
+</tr>
+</table>
